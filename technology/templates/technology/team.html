@@ -1,0 +1,98 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Our Team - NDD Technology{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header section dark-background" style="padding: 120px 0 60px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>Our Team</h1>
+                <p>Meet the experts behind our success</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section id="team" class="team section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Team Members</h2>
+        <p>Our dedicated professionals</p>
+    </div>
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="member">
+                    <img src="{% static 'assets/img/team/team-1.jpg' %}" class="img-fluid" alt="">
+                    <div class="member-info">
+                        <div class="member-info-content">
+                            <h4>John Doe</h4>
+                            <span>CEO & Founder</span>
+                        </div>
+                        <div class="social">
+                            <a href=""><i class="bi bi-twitter-x"></i></a>
+                            <a href=""><i class="bi bi-facebook"></i></a>
+                            <a href=""><i class="bi bi-instagram"></i></a>
+                            <a href=""><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="member">
+                    <img src="{% static 'assets/img/team/team-2.jpg' %}" class="img-fluid" alt="">
+                    <div class="member-info">
+                        <div class="member-info-content">
+                            <h4>Jane Smith</h4>
+                            <span>CTO</span>
+                        </div>
+                        <div class="social">
+                            <a href=""><i class="bi bi-twitter-x"></i></a>
+                            <a href=""><i class="bi bi-facebook"></i></a>
+                            <a href=""><i class="bi bi-instagram"></i></a>
+                            <a href=""><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="member">
+                    <img src="{% static 'assets/img/team/team-3.jpg' %}" class="img-fluid" alt="">
+                    <div class="member-info">
+                        <div class="member-info-content">
+                            <h4>Mike Johnson</h4>
+                            <span>Lead Developer</span>
+                        </div>
+                        <div class="social">
+                            <a href=""><i class="bi bi-twitter-x"></i></a>
+                            <a href=""><i class="bi bi-facebook"></i></a>
+                            <a href=""><i class="bi bi-instagram"></i></a>
+                            <a href=""><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="member">
+                    <img src="{% static 'assets/img/team/team-4.jpg' %}" class="img-fluid" alt="">
+                    <div class="member-info">
+                        <div class="member-info-content">
+                            <h4>Sarah Williams</h4>
+                            <span>Project Manager</span>
+                        </div>
+                        <div class="social">
+                            <a href=""><i class="bi bi-twitter-x"></i></a>
+                            <a href=""><i class="bi bi-facebook"></i></a>
+                            <a href=""><i class="bi bi-instagram"></i></a>
+                            <a href=""><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

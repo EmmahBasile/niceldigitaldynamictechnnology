@@ -1,0 +1,95 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}About Us - NDD Technology{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header section dark-background" style="padding: 120px 0 60px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>About Us</h1>
+                <p>Learn more about our company and mission</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Content -->
+<section id="about" class="about section">
+    <div class="container">
+        <div class="row gy-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-lg-6">
+                <img src="{% static 'assets/img/about.jpg' %}" class="img-fluid rounded" alt="">
+            </div>
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="content">
+                    <h3>Who We Are</h3>
+                    <p>
+                        NDD Technology is a leading provider of innovative digital solutions, 
+                        specializing in web development and IT infrastructure services. 
+                        With over 10 years of experience, we help businesses transform 
+                        their digital presence and operations.
+                    </p>
+                    <h4 class="mt-4">Our Mission</h4>
+                    <p>
+                        To empower businesses with cutting-edge technology solutions that 
+                        drive growth, efficiency, and innovation.
+                    </p>
+                    <h4 class="mt-4">Our Vision</h4>
+                    <p>
+                        To be the preferred technology partner for businesses worldwide, 
+                        delivering excellence through innovation and expertise.
+                    </p>
+                    <ul class="mt-4">
+                        <li><i class="bi bi-check-circle-fill"></i> <span>10+ Years of Experience</span></li>
+                        <li><i class="bi bi-check-circle-fill"></i> <span>150+ Happy Clients</span></li>
+                        <li><i class="bi bi-check-circle-fill"></i> <span>350+ Projects Completed</span></li>
+                        <li><i class="bi bi-check-circle-fill"></i> <span>25+ Expert Team Members</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Core Values -->
+<section id="values" class="values section">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Our Core Values</h2>
+            <p>What drives us every day</p>
+        </div>
+        <div class="row gy-4">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-star" style="font-size: 2.5rem; color: #e80368;"></i>
+                        <h4 class="card-title">Innovation</h4>
+                        <p class="card-text">We embrace new technologies and creative approaches to solve complex problems.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-shield-check" style="font-size: 2.5rem; color: #5578ff;"></i>
+                        <h4 class="card-title">Integrity</h4>
+                        <p class="card-text">We operate with transparency, honesty, and ethical practices in everything we do.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-trophy" style="font-size: 2.5rem; color: #ffbb2c;"></i>
+                        <h4 class="card-title">Excellence</h4>
+                        <p class="card-text">We deliver high-quality solutions that exceed expectations and drive results.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

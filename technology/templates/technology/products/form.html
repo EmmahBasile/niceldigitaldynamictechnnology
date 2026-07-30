@@ -1,0 +1,52 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}{% if form.instance.pk %}Edit{% else %}Create{% endif %} Product{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="section-title position-relative pb-3 mb-5">
+            <h5 class="fw-bold text-primary text-uppercase">Products</h5>
+            <h1 class="mb-0">{% if form.instance.pk %}Edit{% else %}Create{% endif %} Product</h1>
+        </div>
+
+        <div class="bg-light rounded p-4">
+            <form method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        {{ form.sku.label_tag }} {{ form.sku }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.name.label_tag }} {{ form.name }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.product_type.label_tag }} {{ form.product_type }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.unit_price.label_tag }} {{ form.unit_price }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.cost_price.label_tag }} {{ form.cost_price }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.stock_quantity.label_tag }} {{ form.stock_quantity }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.is_active.label_tag }} {{ form.is_active }}
+                    </div>
+                    <div class="col-12">
+                        {{ form.description.label_tag }} {{ form.description }}
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary py-3 px-5">Save</button>
+                    <a href="{% url 'technology:product_list' %}" class="btn btn-outline-secondary py-3 px-5">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

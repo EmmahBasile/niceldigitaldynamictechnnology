@@ -1,0 +1,66 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Client: {{ client.name }}{% endblock %}
+
+{% block content %}
+<section class="page-header section dark-background" style="padding: 120px 0 60px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>{{ client.name }}</h1>
+                <p>Client Details</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="d-flex justify-content-end mb-4">
+            <a href="{% url 'technology:client_update' client.pk %}" class="btn btn-primary me-2">Edit</a>
+            <a href="{% url 'technology:client_delete' client.pk %}" class="btn btn-danger">Delete</a>
+        </div>
+
+        <div class="row gy-4">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Contact Information</h5>
+                        <p><strong>Contact Person:</strong> {{ client.contact_person|default:"—" }}</p>
+                        <p><strong>Email:</strong> {{ client.email|default:"—" }}</p>
+                        <p><strong>Phone:</strong> {{ client.phone|default:"—" }}</p>
+                        <p><strong>Address:</strong> {{ client.address|default:"—"|linebreaks }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Additional Info</h5>
+                        <p><strong>Created:</strong> {{ client.created_at|date:"Y-m-d H:i" }}</p>
+                        <p><strong>Updated:</strong> {{ client.updated_at|date:"Y-m-d H:i" }}</p>
+                        <p><strong>Projects:</strong> {{ client.projects.count }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h4>Projects</h4>
+            <div class="card">
+                <div class="card-body">
+                    <ul>
+                        {% for project in client.projects.all %}
+                            <li><a href="{% url 'technology:project_detail' project.pk %}">{{ project.name }}</a></li>
+                        {% empty %}
+                            <li>No projects yet.</li>
+                        {% endfor %}
+                    </ul>
+                    <a href="{% url 'technology:project_create' %}?client={{ client.pk }}" class="btn btn-primary">Add Project</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

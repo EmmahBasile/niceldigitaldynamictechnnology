@@ -1,0 +1,91 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Quotation #{{ quotation.quotation_number }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="section-title position-relative pb-3 mb-5">
+            <h5 class="fw-bold text-primary text-uppercase">Quotation Details</h5>
+            <h1 class="mb-0">Quotation #{{ quotation.quotation_number }}</h1>
+        </div>
+        
+        <div class="d-flex justify-content-end mb-4">
+            <a href="{% url 'technology:quotation_update' quotation.pk %}" class="btn btn-primary me-2">Edit</a>
+            <a href="{% url 'technology:quotation_delete' quotation.pk %}" class="btn btn-outline-danger">Delete</a>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <div class="bg-light rounded p-4">
+                    <h4 class="mb-3">Quote Information</h4>
+                    <p><strong>Client:</strong> <a href="{% url 'technology:client_detail' quotation.client.pk %}">{{ quotation.client.name }}</a></p>
+                    <p><strong>Project:</strong> {% if quotation.project %}<a href="{% url 'technology:project_detail' quotation.project.pk %}">{{ quotation.project.name }}</a>{% else %}—{% endif %}</p>
+                    <p><strong>Status:</strong> <span class="badge bg-{% if quotation.status == 'ACCEPTED' %}success{% elif quotation.status == 'DRAFT' %}secondary{% elif quotation.status == 'SENT' %}info{% elif quotation.status == 'REJECTED' %}danger{% else %}warning{% endif %}">{{ quotation.get_status_display }}</span></p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="bg-light rounded p-4">
+                    <h4 class="mb-3">Financials</h4>
+                    <p><strong>Issue Date:</strong> {{ quotation.issue_date }}</p>
+                    <p><strong>Valid Until:</strong> {{ quotation.valid_until }}</p>
+                    <p><strong>Subtotal:</strong> ${{ quotation.subtotal }}</p>
+                    <p><strong>Tax ({{ quotation.tax_rate }}%):</strong> ${{ quotation.tax_amount }}</p>
+                    <p><strong>Discount:</strong> ${{ quotation.discount_amount }}</p>
+                    <p><strong>Total:</strong> <strong>${{ quotation.total_amount }}</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h4>Line Items</h4>
+            <div class="bg-light rounded p-4">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Qty</th>
+                                <th>Unit Price</th>
+                                <th>Discount %</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in quotation.line_items.all %}
+                            <tr>
+                                <td>{{ item.description }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>${{ item.unit_price }}</td>
+                                <td>{{ item.discount_percent }}%</td>
+                                <td>${{ item.total_price }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="5" class="text-center">No items.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="bg-light rounded p-4">
+                        <h4 class="mb-3">Terms & Conditions</h4>
+                        <p>{{ quotation.terms_and_conditions|linebreaks|default:"None" }}</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-light rounded p-4">
+                        <h4 class="mb-3">Notes</h4>
+                        <p>{{ quotation.notes|linebreaks|default:"None" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

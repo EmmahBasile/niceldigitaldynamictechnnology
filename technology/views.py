@@ -1,0 +1,342 @@
+from django.shortcuts import render, redirect, get_object_or_404
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib import messages
+from django.db import transaction
+from django.utils import timezone
+from django.urls import reverse_lazy
+from .models import (
+    Client, Project, Product, Quotation, QuotationLineItem,
+    Ticket, TicketComment, Employee, Service
+)
+from .forms import (
+    ClientForm, ProjectForm, ProductForm,
+    QuotationForm, QuotationLineItemFormSet,
+    TicketForm, TicketCommentForm
+)
+
+# ---------- PUBLIC PAGE VIEWS ----------
+def home(request):
+    return render(request, 'technology/index.html')
+
+def about(request):
+    return render(request, 'technology/about.html')
+
+def services(request):
+    return render(request, 'technology/services.html')
+
+def portfolio(request):
+    return render(request, 'technology/portfolio.html')
+
+def team(request):
+    return render(request, 'technology/team.html')
+
+def contact(request):
+    return render(request, 'technology/contact.html')
+
+def contact_submit(request):
+    if request.method == 'POST':
+        # Process contact form
+        messages.success(request, "Your message has been sent successfully!")
+        return redirect('technology:contact')
+    return redirect('technology:contact')
+
+def feature(request):
+    return render(request, 'technology/feature.html')
+
+def testimonial(request):
+    return render(request, 'technology/testimonial.html')
+
+def quote(request):
+    return render(request, 'technology/quote.html')
+
+def service_detail(request, slug):
+    # Simple view for service detail pages
+    return render(request, 'technology/service_detail.html', {'slug': slug})
+
+# ---------- MANAGEMENT VIEWS ----------
+class StaffRequiredMixin(LoginRequiredMixin):
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_staff:
+            messages.error(request, "You do not have permission to access this page.")
+            return redirect('technology:home')
+        return super().dispatch(request, *args, **kwargs)
+
+# Client CRUD Views
+class ClientListView(StaffRequiredMixin, ListView):
+    model = Client
+    template_name = 'technology/clients/list.html'
+    context_object_name = 'clients'
+    paginate_by = 20
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        search = self.request.GET.get('q')
+        if search:
+            queryset = queryset.filter(name__icontains=search)
+        return queryset
+
+class ClientDetailView(StaffRequiredMixin, DetailView):
+    model = Client
+    template_name = 'technology/clients/detail.html'
+    context_object_name = 'client'
+
+class ClientCreateView(StaffRequiredMixin, CreateView):
+    model = Client
+    form_class = ClientForm
+    template_name = 'technology/clients/form.html'
+    success_url = reverse_lazy('technology:client_list')
+
+class ClientUpdateView(StaffRequiredMixin, UpdateView):
+    model = Client
+    form_class = ClientForm
+    template_name = 'technology/clients/form.html'
+    success_url = reverse_lazy('technology:client_list')
+
+class ClientDeleteView(StaffRequiredMixin, DeleteView):
+    model = Client
+    template_name = 'technology/clients/confirm_delete.html'
+    success_url = reverse_lazy('technology:client_list')
+
+# Project CRUD Views
+class ProjectListView(StaffRequiredMixin, ListView):
+    model = Project
+    template_name = 'technology/projects/list.html'
+    context_object_name = 'projects'
+    paginate_by = 20
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        search = self.request.GET.get('q')
+        if search:
+            queryset = queryset.filter(name__icontains=search)
+        client_id = self.request.GET.get('client')
+        if client_id:
+            queryset = queryset.filter(client_id=client_id)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['client_list'] = Client.objects.all()
+        return context
+
+class ProjectDetailView(StaffRequiredMixin, DetailView):
+    model = Project
+    template_name = 'technology/projects/detail.html'
+    context_object_name = 'project'
+
+class ProjectCreateView(StaffRequiredMixin, CreateView):
+    model = Project
+    form_class = ProjectForm
+    template_name = 'technology/projects/form.html'
+    success_url = reverse_lazy('technology:project_list')
+
+class ProjectUpdateView(StaffRequiredMixin, UpdateView):
+    model = Project
+    form_class = ProjectForm
+    template_name = 'technology/projects/form.html'
+    success_url = reverse_lazy('technology:project_list')
+
+class ProjectDeleteView(StaffRequiredMixin, DeleteView):
+    model = Project
+    template_name = 'technology/projects/confirm_delete.html'
+    success_url = reverse_lazy('technology:project_list')
+
+# Product CRUD Views
+class ProductListView(StaffRequiredMixin, ListView):
+    model = Product
+    template_name = 'technology/products/list.html'
+    context_object_name = 'products'
+    paginate_by = 20
+
+    def get_queryset(self):
+        queryset = super().get_queryset().filter(is_active=True)
+        search = self.request.GET.get('q')
+        if search:
+            queryset = queryset.filter(name__icontains=search) | queryset.filter(sku__icontains=search)
+        return queryset
+
+class ProductDetailView(StaffRequiredMixin, DetailView):
+    model = Product
+    template_name = 'technology/products/detail.html'
+    context_object_name = 'product'
+
+class ProductCreateView(StaffRequiredMixin, CreateView):
+    model = Product
+    form_class = ProductForm
+    template_name = 'technology/products/form.html'
+    success_url = reverse_lazy('technology:product_list')
+
+class ProductUpdateView(StaffRequiredMixin, UpdateView):
+    model = Product
+    form_class = ProductForm
+    template_name = 'technology/products/form.html'
+    success_url = reverse_lazy('technology:product_list')
+
+class ProductDeleteView(StaffRequiredMixin, DeleteView):
+    model = Product
+    template_name = 'technology/products/confirm_delete.html'
+    success_url = reverse_lazy('technology:product_list')
+
+# Quotation CRUD Views
+class QuotationListView(StaffRequiredMixin, ListView):
+    model = Quotation
+    template_name = 'technology/quotations/list.html'
+    context_object_name = 'quotations'
+    paginate_by = 20
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        status = self.request.GET.get('status')
+        if status:
+            queryset = queryset.filter(status=status)
+        return queryset
+
+class QuotationDetailView(StaffRequiredMixin, DetailView):
+    model = Quotation
+    template_name = 'technology/quotations/detail.html'
+    context_object_name = 'quotation'
+
+class QuotationCreateView(StaffRequiredMixin, CreateView):
+    model = Quotation
+    form_class = QuotationForm
+    template_name = 'technology/quotations/form.html'
+    success_url = reverse_lazy('technology:quotation_list')
+
+    def get_context_data(self, **kwargs):
+        data = super().get_context_data(**kwargs)
+        if self.request.POST:
+            data['formset'] = QuotationLineItemFormSet(self.request.POST)
+        else:
+            data['formset'] = QuotationLineItemFormSet()
+        return data
+
+    def form_valid(self, form):
+        context = self.get_context_data()
+        formset = context['formset']
+        with transaction.atomic():
+            self.object = form.save()
+            if formset.is_valid():
+                formset.instance = self.object
+                formset.save()
+            else:
+                return self.form_invalid(form)
+        return super().form_valid(form)
+
+class QuotationUpdateView(StaffRequiredMixin, UpdateView):
+    model = Quotation
+    form_class = QuotationForm
+    template_name = 'technology/quotations/form.html'
+    success_url = reverse_lazy('technology:quotation_list')
+
+    def get_context_data(self, **kwargs):
+        data = super().get_context_data(**kwargs)
+        if self.request.POST:
+            data['formset'] = QuotationLineItemFormSet(self.request.POST, instance=self.object)
+        else:
+            data['formset'] = QuotationLineItemFormSet(instance=self.object)
+        return data
+
+    def form_valid(self, form):
+        context = self.get_context_data()
+        formset = context['formset']
+        with transaction.atomic():
+            self.object = form.save()
+            if formset.is_valid():
+                formset.instance = self.object
+                formset.save()
+            else:
+                return self.form_invalid(form)
+        return super().form_valid(form)
+
+class QuotationDeleteView(StaffRequiredMixin, DeleteView):
+    model = Quotation
+    template_name = 'technology/quotations/confirm_delete.html'
+    success_url = reverse_lazy('technology:quotation_list')
+
+# Ticket CRUD Views
+class TicketListView(StaffRequiredMixin, ListView):
+    model = Ticket
+    template_name = 'technology/tickets/list.html'
+    context_object_name = 'tickets'
+    paginate_by = 20
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        status = self.request.GET.get('status')
+        if status:
+            queryset = queryset.filter(status=status)
+        priority = self.request.GET.get('priority')
+        if priority:
+            queryset = queryset.filter(priority=priority)
+        return queryset
+
+class TicketDetailView(StaffRequiredMixin, DetailView):
+    model = Ticket
+    template_name = 'technology/tickets/detail.html'
+    context_object_name = 'ticket'
+
+    def get_context_data(self, **kwargs):
+        data = super().get_context_data(**kwargs)
+        data['comment_form'] = TicketCommentForm()
+        return data
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        form = TicketCommentForm(request.POST)
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.ticket = self.object
+            try:
+                employee = request.user.employee_profile
+                comment.author_employee = employee            
+            except Employee.DoesNotExist:
+                messages.error(request, "You are not linked to an employee profile.")
+                return redirect('technology:ticket_detail', pk=self.object.pk)
+            comment.save()
+            messages.success(request, "Comment added successfully.")
+            if 'resolve' in request.POST:
+                self.object.status = 'RESOLVED'
+                self.object.resolved_at = timezone.now()
+                self.object.save()
+        else:
+            messages.error(request, "Please correct the comment form.")
+        return redirect('technology:ticket_detail', pk=self.object.pk)
+
+class TicketCreateView(StaffRequiredMixin, CreateView):
+    model = Ticket
+    form_class = TicketForm
+    template_name = 'technology/tickets/form.html'
+    success_url = reverse_lazy('technology:ticket_list')
+
+    def form_valid(self, form):
+        try:
+            employee = self.request.user.employee_profile
+            form.instance.reported_by_employee = employee
+        except Employee.DoesNotExist:
+            pass
+        response = super().form_valid(form)
+        comment_text = form.cleaned_data.get('comment')
+        if comment_text:
+            try:
+                employee = self.request.user.employee_profile
+                TicketComment.objects.create(
+                    ticket=self.object,
+                    author_employee=employee,
+                    message=comment_text,
+                    is_internal=False
+                )
+            except Employee.DoesNotExist:
+                pass
+        return response
+
+class TicketUpdateView(StaffRequiredMixin, UpdateView):
+    model = Ticket
+    form_class = TicketForm
+    template_name = 'technology/tickets/form.html'
+    success_url = reverse_lazy('technology:ticket_list')
+
+class TicketDeleteView(StaffRequiredMixin, DeleteView):
+    model = Ticket
+    template_name = 'technology/tickets/confirm_delete.html'
+    success_url = reverse_lazy('technology:ticket_list')

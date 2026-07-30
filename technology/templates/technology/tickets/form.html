@@ -1,0 +1,61 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}{% if form.instance.pk %}Edit{% else %}Create{% endif %} Ticket{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="section-title position-relative pb-3 mb-5">
+            <h5 class="fw-bold text-primary text-uppercase">Support</h5>
+            <h1 class="mb-0">{% if form.instance.pk %}Edit{% else %}Create{% endif %} Ticket</h1>
+        </div>
+
+        <div class="bg-light rounded p-4">
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        {{ form.client.label_tag }} {{ form.client }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.project.label_tag }} {{ form.project }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.assigned_to.label_tag }} {{ form.assigned_to }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.status.label_tag }} {{ form.status }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.priority.label_tag }} {{ form.priority }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.category.label_tag }} {{ form.category }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.due_date.label_tag }} {{ form.due_date }}
+                    </div>
+                    <div class="col-12">
+                        {{ form.title.label_tag }} {{ form.title }}
+                    </div>
+                    <div class="col-12">
+                        {{ form.description.label_tag }} {{ form.description }}
+                    </div>
+                    <div class="col-12">
+                        {{ form.internal_notes.label_tag }} {{ form.internal_notes }}
+                    </div>
+                    <div class="col-12">
+                        {{ form.comment.label_tag }} {{ form.comment }}
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary py-3 px-5">Save</button>
+                    <a href="{% url 'technology:ticket_list' %}" class="btn btn-outline-secondary py-3 px-5">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

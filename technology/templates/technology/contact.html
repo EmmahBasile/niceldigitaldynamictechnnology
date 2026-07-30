@@ -1,0 +1,71 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Contact Us - NDD Technology{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header section dark-background" style="padding: 120px 0 60px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>Contact Us</h1>
+                <p>Get in touch with our team</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Get In Touch</h2>
+        <p>We'd love to hear from you</p>
+    </div>
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-4">
+                <div class="info-item d-flex flex-column justify-content-center align-items-center">
+                    <i class="bi bi-geo-alt"></i>
+                    <h3>Address</h3>
+                    <p>123 Business Street, New York, NY 10001</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="info-item d-flex flex-column justify-content-center align-items-center info-item-borders">
+                    <i class="bi bi-telephone"></i>
+                    <h3>Call Us</h3>
+                    <p>+1 5589 55488 55</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="info-item d-flex flex-column justify-content-center align-items-center">
+                    <i class="bi bi-envelope"></i>
+                    <h3>Email Us</h3>
+                    <p>info@nddtech.com</p>
+                </div>
+            </div>
+        </div>
+        <form action="{% url 'technology:contact_submit' %}" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="300">
+            {% csrf_token %}
+            <div class="row gy-4">
+                <div class="col-md-6">
+                    <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                </div>
+                <div class="col-md-12">
+                    <input type="text" name="subject" class="form-control" placeholder="Subject" required>
+                </div>
+                <div class="col-md-12">
+                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
+                </div>
+                <div class="col-md-12 text-center">
+                    <button type="submit">Send Message</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

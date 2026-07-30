@@ -1,0 +1,59 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Project: {{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="section-title position-relative pb-3 mb-5">
+            <h5 class="fw-bold text-primary text-uppercase">Project Details</h5>
+            <h1 class="mb-0">{{ project.name }}</h1>
+        </div>
+        
+        <div class="d-flex justify-content-end mb-4">
+            <a href="{% url 'technology:project_update' project.pk %}" class="btn btn-primary me-2">Edit</a>
+            <a href="{% url 'technology:project_delete' project.pk %}" class="btn btn-outline-danger">Delete</a>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <div class="bg-light rounded p-4">
+                    <h4 class="mb-3">Project Information</h4>
+                    <p><strong>Client:</strong> <a href="{% url 'technology:client_detail' project.client.pk %}">{{ project.client.name }}</a></p>
+                    <p><strong>Service:</strong> {{ project.service.name|default:"—" }}</p>
+                    <p><strong>Status:</strong> <span class="badge bg-{% if project.status == 'ACTIVE' %}success{% elif project.status == 'PLANNING' %}info{% elif project.status == 'ON_HOLD' %}warning{% elif project.status == 'COMPLETED' %}secondary{% else %}danger{% endif %}">{{ project.get_status_display }}</span></p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="bg-light rounded p-4">
+                    <h4 class="mb-3">Timeline & Budget</h4>
+                    <p><strong>Start Date:</strong> {{ project.start_date|default:"—" }}</p>
+                    <p><strong>End Date:</strong> {{ project.end_date|default:"—" }}</p>
+                    <p><strong>Budget:</strong> ${{ project.budget|default:"0" }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <div class="bg-light rounded p-4">
+                <h4 class="mb-3">Description</h4>
+                <p>{{ project.description|linebreaks|default:"No description." }}</p>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h4>Assignments</h4>
+            <div class="bg-light rounded p-4">
+                <ul>
+                    {% for assignment in project.assignments.all %}
+                        <li>{{ assignment.employee }} – {{ assignment.role }} ({{ assignment.allocation_percent }}%)</li>
+                    {% empty %}
+                        <li>No assignments.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

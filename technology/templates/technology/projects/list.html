@@ -1,0 +1,65 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="section-title text-center position-relative pb-3 mb-5 mx-auto" style="max-width: 600px;">
+            <h5 class="fw-bold text-primary text-uppercase">Management</h5>
+            <h1 class="mb-0">Our Projects</h1>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <form method="get" class="d-flex">
+                <input type="text" name="q" class="form-control me-2" placeholder="Search by name..." value="{{ request.GET.q|default:'' }}" style="height: 55px;">
+                <select name="client" class="form-select me-2" style="height: 55px;">
+                    <option value="">All Clients</option>
+                    {% for client in client_list %}
+                        <option value="{{ client.id }}" {% if request.GET.client == client.id|stringformat:"s" %}selected{% endif %}>{{ client.name }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-primary" style="height: 55px;"><i class="fa fa-search"></i></button>
+            </form>
+            <a href="{% url 'technology:project_create' %}" class="btn btn-primary py-3 px-5">+ Add Project</a>
+        </div>
+
+        <div class="bg-light rounded p-4">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Client</th>
+                            <th>Status</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for project in projects %}
+                        <tr>
+                            <td><a href="{% url 'technology:project_detail' project.pk %}">{{ project.name }}</a></td>
+                            <td>{{ project.client.name }}</td>
+                            <td><span class="badge bg-{% if project.status == 'ACTIVE' %}success{% elif project.status == 'PLANNING' %}info{% elif project.status == 'ON_HOLD' %}warning{% elif project.status == 'COMPLETED' %}secondary{% else %}danger{% endif %}">{{ project.get_status_display }}</span></td>
+                            <td>{{ project.start_date|default:"—" }}</td>
+                            <td>{{ project.end_date|default:"—" }}</td>
+                            <td>
+                                <a href="{% url 'technology:project_update' project.pk %}" class="btn btn-sm btn-primary">Edit</a>
+                                <a href="{% url 'technology:project_delete' project.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="text-center">No projects found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {% include "technology/_pagination.html" with page_obj=page_obj %}
+    </div>
+</div>
+{% endblock %}

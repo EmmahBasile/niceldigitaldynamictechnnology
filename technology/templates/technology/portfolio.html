@@ -1,0 +1,71 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Portfolio - NDD Technology{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header section dark-background" style="padding: 120px 0 60px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>Our Portfolio</h1>
+                <p>Showcasing our best work</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="portfolio section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Our Projects</h2>
+        <p>Some of our recent work</p>
+    </div>
+    <div class="container">
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+            <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+                <li data-filter="*" class="filter-active">All</li>
+                <li data-filter=".filter-web">Web Development</li>
+                <li data-filter=".filter-infra">Infrastructure</li>
+                <li data-filter=".filter-mobile">Mobile Apps</li>
+            </ul>
+            <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-web">
+                    <div class="portfolio-content h-100">
+                        <img src="{% static 'assets/img/portfolio/app-1.jpg' %}" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <h4>E-Commerce Platform</h4>
+                            <p>Web Development</p>
+                            <a href="{% static 'assets/img/portfolio/app-1.jpg' %}" title="E-Commerce Platform" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                            <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-infra">
+                    <div class="portfolio-content h-100">
+                        <img src="{% static 'assets/img/portfolio/product-1.jpg' %}" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <h4>Cloud Migration</h4>
+                            <p>Infrastructure</p>
+                            <a href="{% static 'assets/img/portfolio/product-1.jpg' %}" title="Cloud Migration" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                            <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-mobile">
+                    <div class="portfolio-content h-100">
+                        <img src="{% static 'assets/img/portfolio/branding-1.jpg' %}" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <h4>Mobile Banking App</h4>
+                            <p>Mobile Development</p>
+                            <a href="{% static 'assets/img/portfolio/branding-1.jpg' %}" title="Mobile Banking App" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                            <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

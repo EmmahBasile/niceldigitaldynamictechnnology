@@ -1,0 +1,52 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}{% if form.instance.pk %}Edit{% else %}Create{% endif %} Project{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="section-title position-relative pb-3 mb-5">
+            <h5 class="fw-bold text-primary text-uppercase">Projects</h5>
+            <h1 class="mb-0">{% if form.instance.pk %}Edit{% else %}Create{% endif %} Project</h1>
+        </div>
+
+        <div class="bg-light rounded p-4">
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        {{ form.name.label_tag }} {{ form.name }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.client.label_tag }} {{ form.client }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.service.label_tag }} {{ form.service }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.status.label_tag }} {{ form.status }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.start_date.label_tag }} {{ form.start_date }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.end_date.label_tag }} {{ form.end_date }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.budget.label_tag }} {{ form.budget }}
+                    </div>
+                    <div class="col-12">
+                        {{ form.description.label_tag }} {{ form.description }}
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary py-3 px-5">Save</button>
+                    <a href="{% url 'technology:project_list' %}" class="btn btn-outline-secondary py-3 px-5">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

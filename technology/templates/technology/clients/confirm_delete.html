@@ -1,0 +1,32 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Delete Client{% endblock %}
+
+{% block content %}
+<section class="page-header section dark-background" style="padding: 120px 0 60px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>Delete Client</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3 class="mb-4">Are you sure you want to delete <strong>{{ client.name }}</strong>?</h3>
+                <p class="text-danger">This action cannot be undone.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Yes, delete</button>
+                    <a href="{% url 'technology:client_detail' client.pk %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

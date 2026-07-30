@@ -1,0 +1,106 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Ticket #{{ ticket.ticket_number }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h5 class="fw-bold text-primary text-uppercase">Ticket</h5>
+                <h1 class="mb-0">#{{ ticket.ticket_number }} - {{ ticket.title }}</h1>
+            </div>
+            <div>
+                <span class="badge bg-{% if ticket.status == 'CLOSED' %}secondary{% elif ticket.status == 'RESOLVED' %}success{% elif ticket.status == 'IN_PROGRESS' %}primary{% elif ticket.status == 'WAITING_CUSTOMER' %}warning{% else %}info{% endif %} px-3 py-2">
+                    {{ ticket.get_status_display }}
+                </span>
+                <span class="badge bg-{% if ticket.priority == 'CRITICAL' %}danger{% elif ticket.priority == 'HIGH' %}warning{% else %}secondary{% endif %} px-3 py-2">
+                    {{ ticket.get_priority_display }}
+                </span>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-end mb-4">
+            <a href="{% url 'technology:ticket_update' ticket.pk %}" class="btn btn-primary me-2">Edit</a>
+            <a href="{% url 'technology:ticket_delete' ticket.pk %}" class="btn btn-outline-danger">Delete</a>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="bg-light rounded p-4">
+                    <h4 class="mb-3">Description</h4>
+                    <p>{{ ticket.description|linebreaks }}</p>
+                    {% if ticket.internal_notes %}
+                        <hr>
+                        <h4 class="mb-3">Internal Notes</h4>
+                        <p class="text-muted">{{ ticket.internal_notes|linebreaks }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="mt-5">
+                    <h4>Comments</h4>
+                    <div class="bg-light rounded p-4">
+                        {% for comment in ticket.comments.all %}
+                            <div class="border rounded p-3 mb-3 {% if comment.is_internal %}bg-warning bg-opacity-10{% endif %}">
+                                <div class="d-flex justify-content-between">
+                                    <strong>
+                                        {% if comment.author_employee %}
+                                            {{ comment.author_employee.user.get_full_name|default:comment.author_employee.user.username }}
+                                            <span class="badge bg-primary">Staff</span>
+                                        {% elif comment.author_client %}
+                                            {{ comment.author_client.name }}
+                                            <span class="badge bg-secondary">Client</span>
+                                        {% else %}
+                                            Unknown
+                                        {% endif %}
+                                    </strong>
+                                    <span class="text-muted small">{{ comment.created_at|date:"Y-m-d H:i" }}</span>
+                                </div>
+                                {% if comment.is_internal %}
+                                    <span class="badge bg-warning text-dark">Internal</span>
+                                {% endif %}
+                                <p class="mt-2">{{ comment.message|linebreaks }}</p>
+                            </div>
+                        {% empty %}
+                            <p class="text-center">No comments yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h5>Add a comment</h5>
+                    <div class="bg-light rounded p-4">
+                        <form method="post">
+                            {% csrf_token %}
+                            {{ comment_form.as_p }}
+                            <button type="submit" class="btn btn-primary py-2 px-4">Add Comment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="bg-light rounded p-4">
+                    <h4 class="mb-3">Ticket Details</h4>
+                    <p><strong>Client:</strong> {{ ticket.client|default:"—" }}</p>
+                    <p><strong>Project:</strong> {{ ticket.project|default:"—" }}</p>
+                    <p><strong>Assigned to:</strong> {{ ticket.assigned_to|default:"Unassigned" }}</p>
+                    <p><strong>Category:</strong> {{ ticket.get_category_display }}</p>
+                    <p><strong>Due date:</strong> {{ ticket.due_date|default:"—" }}</p>
+                    <p><strong>Created:</strong> {{ ticket.created_at|date:"Y-m-d H:i" }}</p>
+                    <p><strong>Updated:</strong> {{ ticket.updated_at|date:"Y-m-d H:i" }}</p>
+                    
+                    <hr>
+                    {% if ticket.status != 'RESOLVED' and ticket.status != 'CLOSED' %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" name="resolve" value="1" class="btn btn-success w-100">Mark as Resolved</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

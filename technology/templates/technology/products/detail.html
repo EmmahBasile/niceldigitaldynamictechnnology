@@ -1,0 +1,57 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Product: {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="section-title position-relative pb-3 mb-5">
+            <h5 class="fw-bold text-primary text-uppercase">Product Details</h5>
+            <h1 class="mb-0">{{ product.name }}</h1>
+        </div>
+        
+        <div class="d-flex justify-content-end mb-4">
+            <a href="{% url 'technology:product_update' product.pk %}" class="btn btn-primary me-2">Edit</a>
+            <a href="{% url 'technology:product_delete' product.pk %}" class="btn btn-outline-danger">Delete</a>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <div class="bg-light rounded p-4 text-center">
+                    {% with primary_image=product.primary_image %}
+                        {% if primary_image %}
+                            <img src="{{ primary_image.image.url }}" class="img-fluid rounded" alt="{{ primary_image.alt_text|default:product.name }}">
+                        {% else %}
+                            <img src="{% static 'img/no-image.png' %}" class="img-fluid rounded" alt="No image">
+                        {% endif %}
+                    {% endwith %}
+                    {% if product.images.count > 1 %}
+                        <div class="row mt-3">
+                            {% for img in product.images.all %}
+                                {% if not img.is_primary %}
+                                <div class="col-3">
+                                    <img src="{{ img.image.url }}" class="img-thumbnail" alt="{{ img.alt_text }}">
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="bg-light rounded p-4">
+                    <h4 class="mb-3">Product Information</h4>
+                    <p><strong>SKU:</strong> {{ product.sku }}</p>
+                    <p><strong>Type:</strong> {{ product.get_product_type_display }}</p>
+                    <p><strong>Unit Price:</strong> ${{ product.unit_price }}</p>
+                    <p><strong>Cost Price:</strong> ${{ product.cost_price|default:"—" }}</p>
+                    <p><strong>Stock:</strong> {{ product.stock_quantity }}</p>
+                    <p><strong>Status:</strong> {% if product.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-danger">Inactive</span>{% endif %}</p>
+                    <p><strong>Description:</strong> {{ product.description|linebreaks|default:"No description." }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
