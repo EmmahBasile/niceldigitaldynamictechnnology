@@ -1,0 +1,67 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}{{ slug|title }} - NDD Technology{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header section dark-background" style="padding: 120px 0 60px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>{{ slug|title }}</h1>
+                <p>Service Details</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-6">
+                <img src="{% static 'assets/img/services/'|add:slug|add:'.jpg' %}" alt="{{ slug|title }}" class="img-fluid rounded">
+            </div>
+            <div class="col-lg-6">
+                <h2>{{ slug|title }}</h2>
+                <p>We provide expert {{ slug|title }} services tailored to your business needs.</p>
+                
+                {% if slug == 'graphic-design' %}
+                    <p>Our graphic design services include logo creation, brand identity, marketing materials, social media graphics, and more. We help you build a strong visual presence that resonates with your target audience.</p>
+                    <ul>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Logo & Brand Identity</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Marketing & Print Materials</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Social Media Graphics</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Packaging & Label Design</li>
+                    </ul>
+                {% elif slug == 'photography' %}
+                    <p>Our professional photography services capture stunning images for products, events, corporate portraits, and commercial projects. We deliver high-quality visuals that tell your brand story.</p>
+                    <ul>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Product Photography</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Event & Wedding Photography</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Corporate Portraits</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Commercial & Real Estate</li>
+                    </ul>
+                {% elif slug == 'videography' %}
+                    <p>Our videography services create compelling video content for commercials, corporate videos, event coverage, and promotional campaigns. We bring your vision to life through professional video production.</p>
+                    <ul>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Commercial & Promotional Videos</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Corporate & Interview Videos</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Event Coverage & Documentaries</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Social Media Video Content</li>
+                    </ul>
+                {% else %}
+                    <ul>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Expert consultation</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Custom solutions</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> 24/7 support</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Competitive pricing</li>
+                    </ul>
+                {% endif %}
+                
+                <a href="{% url 'technology:contact' %}" class="btn btn-primary mt-3">Contact Us for a Quote</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

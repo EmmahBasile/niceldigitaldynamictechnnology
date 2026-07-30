@@ -163,54 +163,110 @@
     </div>
 </section>
 
-<!-- Services Section -->
+<!-- Services Section on Homepage -->
 <section id="services" class="services section">
     <div class="container section-title" data-aos="fade-up">
         <h2>Our Services</h2>
-        <p>We provide end-to-end technology solutions for businesses of all sizes</p>
+        <p>We provide end-to-end technology and creative solutions for businesses of all sizes</p>
     </div>
     <div class="container">
         <div class="row gy-4">
+            <!-- Service 1: Web Development -->
             <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
-                <div class="icon flex-shrink-0"><i class="bi bi-briefcase"></i></div>
+                <div class="icon flex-shrink-0">
+                    <img src="{% static 'assets/img/services/web-development.jpg' %}" alt="Web Development" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                </div>
                 <div>
                     <h4 class="title"><a href="{% url 'technology:service_detail' slug='web-development' %}" class="stretched-link">Web Development</a></h4>
                     <p class="description">Custom websites, web applications, and e-commerce platforms built with modern technologies.</p>
                 </div>
             </div>
+
+            <!-- Service 2: IT Infrastructure -->
             <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
-                <div class="icon flex-shrink-0"><i class="bi bi-card-checklist"></i></div>
+                <div class="icon flex-shrink-0">
+                    <img src="{% static 'assets/img/services/it-infrastructure.jpg' %}" alt="IT Infrastructure" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                </div>
                 <div>
                     <h4 class="title"><a href="{% url 'technology:service_detail' slug='it-infrastructure' %}" class="stretched-link">IT Infrastructure</a></h4>
                     <p class="description">Cloud solutions, network setup, server management, and IT consulting services.</p>
                 </div>
             </div>
+
+            <!-- Service 3: Data Analytics -->
             <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
-                <div class="icon flex-shrink-0"><i class="bi bi-bar-chart"></i></div>
+                <div class="icon flex-shrink-0">
+                    <img src="{% static 'assets/img/services/data-analytics.jpg' %}" alt="Data Analytics" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                </div>
                 <div>
                     <h4 class="title"><a href="{% url 'technology:service_detail' slug='data-analytics' %}" class="stretched-link">Data Analytics</a></h4>
                     <p class="description">Transform your data into actionable insights for better business decisions.</p>
                 </div>
             </div>
+
+            <!-- Service 4: Cyber Security -->
             <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="400">
-                <div class="icon flex-shrink-0"><i class="bi bi-binoculars"></i></div>
+                <div class="icon flex-shrink-0">
+                    <img src="{% static 'assets/img/services/cyber-security.jpg' %}" alt="Cyber Security" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                </div>
                 <div>
                     <h4 class="title"><a href="{% url 'technology:service_detail' slug='cyber-security' %}" class="stretched-link">Cyber Security</a></h4>
                     <p class="description">Protect your business with advanced security solutions and threat detection.</p>
                 </div>
             </div>
+
+            <!-- Service 5: Cloud Services -->
             <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="500">
-                <div class="icon flex-shrink-0"><i class="bi bi-brightness-high"></i></div>
+                <div class="icon flex-shrink-0">
+                    <img src="{% static 'assets/img/services/cloud-services.jpg' %}" alt="Cloud Services" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                </div>
                 <div>
                     <h4 class="title"><a href="{% url 'technology:service_detail' slug='cloud-services' %}" class="stretched-link">Cloud Services</a></h4>
                     <p class="description">Cloud migration, management, and optimization for your infrastructure.</p>
                 </div>
             </div>
+
+            <!-- Service 6: Mobile App Development -->
             <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="600">
-                <div class="icon flex-shrink-0"><i class="bi bi-calendar4-week"></i></div>
+                <div class="icon flex-shrink-0">
+                    <img src="{% static 'assets/img/services/mobile-apps.jpg' %}" alt="Mobile Apps" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                </div>
                 <div>
                     <h4 class="title"><a href="{% url 'technology:service_detail' slug='mobile-apps' %}" class="stretched-link">Mobile Apps</a></h4>
                     <p class="description">Native and cross-platform mobile applications for iOS and Android.</p>
+                </div>
+            </div>
+
+            <!-- Service 7: Graphic Designing -->
+            <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="700">
+                <div class="icon flex-shrink-0">
+                    <img src="{% static 'assets/img/services/graphic-design.jpg' %}" alt="Graphic Designing" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                </div>
+                <div>
+                    <h4 class="title"><a href="{% url 'technology:service_detail' slug='graphic-design' %}" class="stretched-link">Graphic Designing</a></h4>
+                    <p class="description">Professional logo design, branding, marketing materials, and creative visual content.</p>
+                </div>
+            </div>
+
+            <!-- Service 8: Photography -->
+            <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="800">
+                <div class="icon flex-shrink-0">
+                    <img src="{% static 'assets/img/services/photography.jpg' %}" alt="Photography" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                </div>
+                <div>
+                    <h4 class="title"><a href="{% url 'technology:service_detail' slug='photography' %}" class="stretched-link">Photography</a></h4>
+                    <p class="description">Professional photography for products, events, corporate portraits, and commercial projects.</p>
+                </div>
+            </div>
+
+            <!-- Service 9: Videography -->
+            <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="900">
+                <div class="icon flex-shrink-0">
+                    <img src="{% static 'assets/img/services/videography.jpg' %}" alt="Videography" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                </div>
+                <div>
+                    <h4 class="title"><a href="{% url 'technology:service_detail' slug='videography' %}" class="stretched-link">Videography</a></h4>
+                    <p class="description">Professional video production including commercials, corporate videos, and promotional content.</p>
                 </div>
             </div>
         </div>

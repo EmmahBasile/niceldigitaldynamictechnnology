@@ -17,6 +17,20 @@ urlpatterns = [
     path('quote/', views.quote, name='quote'),
     path('services/<slug:slug>/', views.service_detail, name='service_detail'),
 
+    # ... other URLs ...
+    
+    # Service Details (Individual Pages)
+    path('services/web-development/', views.service_detail, {'slug': 'web-development'}, name='service_detail'),
+    path('services/it-infrastructure/', views.service_detail, {'slug': 'it-infrastructure'}, name='service_detail'),
+    path('services/data-analytics/', views.service_detail, {'slug': 'data-analytics'}, name='service_detail'),
+    path('services/cyber-security/', views.service_detail, {'slug': 'cyber-security'}, name='service_detail'),
+    path('services/cloud-services/', views.service_detail, {'slug': 'cloud-services'}, name='service_detail'),
+    path('services/mobile-apps/', views.service_detail, {'slug': 'mobile-apps'}, name='service_detail'),
+    path('services/graphic-design/', views.service_detail, {'slug': 'graphic-design'}, name='service_detail'),
+    path('services/photography/', views.service_detail, {'slug': 'photography'}, name='service_detail'),
+    path('services/videography/', views.service_detail, {'slug': 'videography'}, name='service_detail'),
+    
+
     # ---------- CLIENTS ----------
     path('clients/', views.ClientListView.as_view(), name='client_list'),
     path('clients/<int:pk>/', views.ClientDetailView.as_view(), name='client_detail'),
