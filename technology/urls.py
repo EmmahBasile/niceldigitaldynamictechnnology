@@ -17,6 +17,11 @@ urlpatterns = [
     path('quote/', views.quote, name='quote'),
     path('services/<slug:slug>/', views.service_detail, name='service_detail'),
 
+# ---------- BLOG URLs ----------
+    path('blog/', views.blog, name='blog'),
+    path('blog/<slug:slug>/', views.blog_detail, name='blog_detail'),
+    path('blog/<slug:slug>/comment/', views.blog_comment, name='blog_comment'),
+    path('blog/category/<slug:slug>/', views.blog_category, name='blog_category'),
     # ... other URLs ...
     
     # Service Details (Individual Pages)

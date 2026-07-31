@@ -5,9 +5,12 @@ from django.contrib import messages
 from django.db import transaction
 from django.utils import timezone
 from django.urls import reverse_lazy
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.db.models import Q
+
 from .models import (
     Client, Project, Product, Quotation, QuotationLineItem,
-    Ticket, TicketComment, Employee, Service
+    Ticket, TicketComment, Employee, Service, BlogPost, BlogCategory, BlogComment
 )
 from .forms import (
     ClientForm, ProjectForm, ProductForm,
@@ -340,3 +343,154 @@ class TicketDeleteView(StaffRequiredMixin, DeleteView):
     model = Ticket
     template_name = 'technology/tickets/confirm_delete.html'
     success_url = reverse_lazy('technology:ticket_list')
+
+
+
+# ---------- HOME VIEW ----------
+def home(request):
+    """Homepage view."""
+    # Get latest 3 blog posts with images
+    blog_posts = BlogPost.objects.filter(status='PUBLISHED')[:3]
+    
+    # Get featured posts
+    featured_posts = BlogPost.objects.filter(status='PUBLISHED', is_featured=True)[:2]
+    
+    context = {
+        'blog_posts': blog_posts,
+        'featured_posts': featured_posts,
+    }
+    return render(request, 'technology/index.html', context)
+
+
+# ---------- BLOG VIEWS ----------
+def blog(request):
+    """Blog page showing all published posts."""
+    posts_list = BlogPost.objects.filter(status='PUBLISHED')
+    
+    # Category filter
+    category = request.GET.get('category')
+    if category:
+        posts_list = posts_list.filter(category__slug=category)
+    
+    # Search filter
+    search = request.GET.get('q')
+    if search:
+        posts_list = posts_list.filter(
+            Q(title__icontains=search) | 
+            Q(content__icontains=search) |
+            Q(excerpt__icontains=search)
+        )
+    
+    # Get featured posts for top of page
+    featured_posts = posts_list.filter(is_featured=True)[:2]
+    
+    # Pagination
+    paginator = Paginator(posts_list, 6)
+    page = request.GET.get('page')
+    try:
+        posts = paginator.page(page)
+    except PageNotAnInteger:
+        posts = paginator.page(1)
+    except EmptyPage:
+        posts = paginator.page(paginator.num_pages)
+    
+    # Sidebar data
+    categories = BlogCategory.objects.filter(posts__status='PUBLISHED').distinct()
+    recent_posts = BlogPost.objects.filter(status='PUBLISHED')[:5]
+    
+    context = {
+        'posts': posts,
+        'categories': categories,
+        'recent_posts': recent_posts,
+        'featured_posts': featured_posts,
+        'current_category': category,
+        'search_query': search,
+    }
+    return render(request, 'technology/blog.html', context)
+
+
+def blog_detail(request, slug):
+    """Blog post detail page."""
+    post = get_object_or_404(BlogPost, slug=slug, status='PUBLISHED')
+    
+    # Increment view count
+    post.views += 1
+    post.save()
+    
+    # Get gallery images
+    gallery_images = post.gallery_images.all()
+    
+    # Related posts (same category)
+    related_posts = BlogPost.objects.filter(
+        category=post.category, 
+        status='PUBLISHED'
+    ).exclude(id=post.id)[:3]
+    
+    # Recent posts for sidebar
+    recent_posts = BlogPost.objects.filter(status='PUBLISHED').exclude(id=post.id)[:5]
+    
+    # Categories for sidebar
+    categories = BlogCategory.objects.filter(posts__status='PUBLISHED').distinct()
+    
+    # Comments
+    comments = post.comments.filter(is_approved=True)
+    
+    context = {
+        'post': post,
+        'gallery_images': gallery_images,
+        'related_posts': related_posts,
+        'recent_posts': recent_posts,
+        'categories': categories,
+        'comments': comments,
+    }
+    return render(request, 'technology/blog_detail.html', context)
+
+
+def blog_comment(request, slug):
+    """Handle blog comment submission."""
+    if request.method == 'POST':
+        post = get_object_or_404(BlogPost, slug=slug)
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        website = request.POST.get('website', '')
+        comment_text = request.POST.get('comment')
+        
+        if name and email and comment_text:
+            comment = BlogComment.objects.create(
+                post=post,
+                name=name,
+                email=email,
+                website=website,
+                comment=comment_text,
+                is_approved=False
+            )
+            messages.success(request, "Your comment has been submitted and is awaiting approval.")
+        else:
+            messages.error(request, "Please fill in all required fields.")
+    return redirect('technology:blog_detail', slug=slug)
+
+
+def blog_category(request, slug):
+    """Blog posts filtered by category."""
+    category = get_object_or_404(BlogCategory, slug=slug)
+    posts_list = BlogPost.objects.filter(category=category, status='PUBLISHED')
+    
+    paginator = Paginator(posts_list, 6)
+    page = request.GET.get('page')
+    try:
+        posts = paginator.page(page)
+    except PageNotAnInteger:
+        posts = paginator.page(1)
+    except EmptyPage:
+        posts = paginator.page(paginator.num_pages)
+    
+    categories = BlogCategory.objects.filter(posts__status='PUBLISHED').distinct()
+    recent_posts = BlogPost.objects.filter(status='PUBLISHED')[:5]
+    
+    context = {
+        'posts': posts,
+        'categories': categories,
+        'recent_posts': recent_posts,
+        'current_category': category,
+    }
+    return render(request, 'technology/blog_category.html', context)    

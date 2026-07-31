@@ -1,0 +1,188 @@
+{% extends "technology/base.html" %}
+{% load static %}
+
+{% block title %}Blog - NDD Technology{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header section dark-background" style="padding: 120px 0 60px; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('{% static 'assets/img/blog-header.jpg' %}') center/cover;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="text-white">Our Blog</h1>
+                <p class="text-white">Insights, news, and updates from our team</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Posts -->
+{% if featured_posts %}
+<section class="section">
+    <div class="container">
+        <div class="row gy-4">
+            {% for post in featured_posts %}
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:'100' }}">
+                <div class="card h-100 position-relative overflow-hidden">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" class="card-img-top" alt="{{ post.title }}" style="height: 350px; object-fit: cover;">
+                    {% else %}
+                    <img src="{% static 'assets/img/blog/default.jpg' %}" class="card-img-top" alt="{{ post.title }}" style="height: 350px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-img-overlay d-flex flex-column justify-content-end" style="background: linear-gradient(transparent, rgba(0,0,0,0.7));">
+                        <div>
+                            <span class="badge bg-primary mb-2">{{ post.category.name }}</span>
+                            <h3 class="text-white">
+                                <a href="{{ post.get_absolute_url }}" class="text-white text-decoration-none">{{ post.title }}</a>
+                            </h3>
+                            <p class="text-white-50">{{ post.excerpt|truncatechars:100 }}</p>
+                            <a href="{{ post.get_absolute_url }}" class="btn btn-sm btn-outline-light">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Blog Section -->
+<section class="section">
+    <div class="container">
+        <div class="row gy-4">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <!-- Search Form -->
+                <form method="get" class="mb-4">
+                    <div class="input-group">
+                        <input type="text" name="q" class="form-control" placeholder="Search blog posts..." value="{{ search_query|default:'' }}" style="height: 50px;">
+                        <button type="submit" class="btn btn-primary" style="height: 50px;">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Blog Posts -->
+                {% for post in posts %}
+                <div class="card mb-4">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" class="card-img-top" alt="{{ post.title }}" style="height: 300px; object-fit: cover;">
+                    {% else %}
+                    <img src="{% static 'assets/img/blog/default.jpg' %}" class="card-img-top" alt="{{ post.title }}" style="height: 300px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-primary">{{ post.category.name }}</span>
+                            <small class="text-muted">{{ post.published_at|date:"F j, Y" }}</small>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="{{ post.get_absolute_url }}" class="text-dark text-decoration-none">{{ post.title }}</a>
+                        </h3>
+                        <p class="card-text">{{ post.excerpt }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted">
+                                    <i class="bi bi-person"></i> {{ post.author.get_full_name|default:post.author.username }}
+                                </small>
+                                <small class="text-muted ms-3">
+                                    <i class="bi bi-chat"></i> {{ post.comment_count }} Comments
+                                </small>
+                                <small class="text-muted ms-3">
+                                    <i class="bi bi-eye"></i> {{ post.views }} Views
+                                </small>
+                            </div>
+                            <a href="{{ post.get_absolute_url }}" class="btn btn-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-5">
+                    <h3>No blog posts found</h3>
+                    <p>Check back later for new content.</p>
+                </div>
+                {% endfor %}
+
+                <!-- Pagination -->
+                {% if posts.has_other_pages %}
+                <nav>
+                    <ul class="pagination justify-content-center">
+                        {% if posts.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ posts.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}">Previous</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                        {% endif %}
+
+                        {% for num in posts.paginator.page_range %}
+                            {% if posts.number == num %}
+                                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                            {% elif num > posts.number|add:'-3' and num < posts.number|add:'3' %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ num }}{% if search_query %}&q={{ search_query }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}">{{ num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if posts.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ posts.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}">Next</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">Next</span></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Categories -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0">Categories</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for category in categories %}
+                        <a href="{% url 'technology:blog_category' category.slug %}" class="d-flex justify-content-between py-2 text-decoration-none border-bottom">
+                            <span><i class="bi bi-chevron-right"></i> {{ category.name }}</span>
+                            <span class="badge bg-primary rounded-pill">{{ category.posts.filter.status.PUBLISHED.count }}</span>
+                        </a>
+                        {% empty %}
+                        <p class="text-muted">No categories yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Recent Posts -->
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0">Recent Posts</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for recent in recent_posts %}
+                        <div class="d-flex mb-3 align-items-center">
+                            {% if recent.featured_image %}
+                            <img src="{{ recent.featured_image.url }}" alt="{{ recent.title }}" style="width: 80px; height: 80px; object-fit: cover;" class="rounded me-3">
+                            {% else %}
+                            <div class="bg-secondary rounded me-3" style="width: 80px; height: 80px;"></div>
+                            {% endif %}
+                            <div>
+                                <a href="{{ recent.get_absolute_url }}" class="text-dark text-decoration-none">
+                                    <h6 class="mb-1">{{ recent.title|truncatechars:40 }}</h6>
+                                </a>
+                                <small class="text-muted">{{ recent.published_at|date:"M j, Y" }}</small>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-muted">No recent posts.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

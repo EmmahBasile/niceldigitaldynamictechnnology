@@ -6,6 +6,11 @@ from decimal import Decimal
 from imagekit.models import ImageSpecField
 from imagekit.processors import ResizeToFill
 from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
+from django.urls import reverse
+from PIL import Image
+import os
+
 User = get_user_model()
 
 
@@ -478,3 +483,136 @@ class TicketAttachment(models.Model):
 
     def __str__(self):
         return self.filename        
+
+
+
+
+# ---------- BLOG MODELS ----------
+class BlogCategory(models.Model):
+    name = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=100, unique=True)
+    description = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name_plural = "Blog Categories"
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+
+    def get_absolute_url(self):
+        return reverse('technology:blog_category', kwargs={'slug': self.slug})
+
+
+class BlogPost(models.Model):
+    STATUS_CHOICES = (
+        ('DRAFT', 'Draft'),
+        ('PUBLISHED', 'Published'),
+        ('ARCHIVED', 'Archived'),
+    )
+
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=200, unique=True)
+    excerpt = models.TextField(max_length=500, help_text="Short summary of the post")
+    content = models.TextField()
+    featured_image = models.ImageField(
+        upload_to='blog/featured/%Y/%m/%d/',
+        blank=True,
+        null=True,
+        validators=[FileExtensionValidator(['jpg', 'jpeg', 'png', 'webp'])],
+        help_text="Main image for the blog post (recommended size: 1200x630px)"
+    )
+    gallery_images = models.ManyToManyField(
+        'BlogImage',
+        blank=True,
+        related_name='blog_posts',
+        help_text="Additional images for the post gallery"
+    )
+    category = models.ForeignKey(
+        BlogCategory, 
+        on_delete=models.SET_NULL, 
+        null=True, 
+        blank=True, 
+        related_name='posts'
+    )
+    author = models.ForeignKey(
+        User, 
+        on_delete=models.SET_NULL, 
+        null=True, 
+        related_name='blog_posts'
+    )
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='DRAFT')
+    published_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    views = models.PositiveIntegerField(default=0)
+    is_featured = models.BooleanField(default=False)
+    
+    # SEO Fields
+    meta_title = models.CharField(max_length=200, blank=True, help_text="SEO Title")
+    meta_description = models.CharField(max_length=300, blank=True, help_text="SEO Description")
+    
+    class Meta:
+        ordering = ['-published_at']
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse('technology:blog_detail', kwargs={'slug': self.slug})
+
+    @property
+    def comment_count(self):
+        return self.comments.filter(is_approved=True).count()
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        # Resize featured image if it exists
+        if self.featured_image and os.path.exists(self.featured_image.path):
+            self.resize_featured_image()
+
+    def resize_featured_image(self):
+        """Resize featured image to optimize loading."""
+        try:
+            img = Image.open(self.featured_image.path)
+            if img.height > 1200 or img.width > 1200:
+                output_size = (1200, 1200)
+                img.thumbnail(output_size)
+                img.save(self.featured_image.path)
+        except Exception as e:
+            print(f"Error resizing image: {e}")
+
+
+class BlogImage(models.Model):
+    """Additional images for blog posts."""
+    image = models.ImageField(
+        upload_to='blog/gallery/%Y/%m/%d/',
+        validators=[FileExtensionValidator(['jpg', 'jpeg', 'png', 'webp', 'gif'])]
+    )
+    alt_text = models.CharField(max_length=200, blank=True, help_text="SEO/accessibility text")
+    caption = models.CharField(max_length=200, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['sort_order', 'uploaded_at']
+
+    def __str__(self):
+        return f"Blog Image {self.id}"
+
+
+class BlogComment(models.Model):
+    post = models.ForeignKey(BlogPost, on_delete=models.CASCADE, related_name='comments')
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    website = models.URLField(blank=True, null=True)
+    comment = models.TextField()
+    is_approved = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['created_at']
+
+    def __str__(self):
+        return f"Comment by {self.name} on {self.post.title}"    
